@@ -1,0 +1,115 @@
+/* LightHarmony3D project page. One column of white figure plates on a cool neutral ground; the accent is the green the paper's figures use for "ours".
+   Colors are tokens; the dark set follows the system unless data-theme pins one. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --text: #15181c;
+  --muted: #5b636d;
+  --rule: #dfe3e8;
+  --accent: #1b7a4b;
+  --accent-ink: #ffffff;
+  --plate: #ffffff;
+  --shadow: 0 1px 2px rgba(20, 30, 40, .06), 0 8px 28px rgba(20, 30, 40, .07);
+  --display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101315;
+    --surface: #181c1f;
+    --text: #e9edf0;
+    --muted: #98a2ad;
+    --rule: #2a3035;
+    --accent: #5fd39a;
+    --accent-ink: #0c1a13;
+    --plate: #ffffff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101315;
+  --surface: #181c1f;
+  --text: #e9edf0;
+  --muted: #98a2ad;
+  --rule: #2a3035;
+  --accent: #5fd39a;
+  --accent-ink: #0c1a13;
+  --plate: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+main, .hero, footer { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+/* hero */
+.hero { padding: 72px 0 28px; text-align: center; }
+.eyebrow { margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font: 600 clamp(38px, 6.6vw, 64px)/1.05 var(--display); letter-spacing: -.03em; }
+h1 .subtitle { display: block; max-width: 30em; margin: 18px auto 0; font: 500 clamp(17px, 2.2vw, 22px)/1.4 var(--display); letter-spacing: -.005em; color: var(--muted); text-wrap: balance; }
+.authors { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 34px auto 8px; padding: 0; max-width: 46em; font-weight: 500; }
+.authors sup, .affiliations sup { font-size: .68em; color: var(--accent); margin-left: 1px; }
+.affiliations { margin: 0; font-size: 15px; color: var(--muted); }
+.affiliations .sep { margin: 0 6px; opacity: .6; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+.button { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 20px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color .15s, transform .15s; }
+a.button:hover { border-color: var(--accent); transform: translateY(-1px); }
+a.button:focus-visible, #copy-bib:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.button.pending { color: var(--muted); border-style: dashed; cursor: default; }
+.button small { font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+
+/* figures: paper figures have white grounds, so they sit on a white plate in both themes */
+.plate { margin: 28px 0 0; }
+.plate img { display: block; width: 100%; height: auto; padding: clamp(8px, 1.6vw, 18px); background: var(--plate); border-radius: 10px; box-shadow: var(--shadow); }
+.plate.narrow { max-width: 720px; margin-inline: auto; }
+.plate.wide { margin-top: 20px; }
+figcaption { margin: 14px auto 0; max-width: 62em; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+figcaption b { color: var(--text); font-weight: 600; }
+
+/* highlights */
+.highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 56px 0 0; border-block: 1px solid var(--rule); }
+.highlights div { padding: 22px 18px; border-left: 1px solid var(--rule); }
+.highlights div:first-child { border-left: 0; padding-left: 0; }
+.highlights strong { display: block; font: 600 28px/1.1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
+.highlights span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+/* text sections */
+section { margin-top: 72px; }
+h2 { margin: 0 0 14px; font: 600 28px/1.2 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+h3 { margin: 44px 0 0; font: 600 13px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+section > p { max-width: 46em; margin: 0; }
+#abstract p { max-width: none; columns: 2 26em; column-gap: 44px; text-align: left; }
+
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.bibtex { position: relative; }
+.bibtex pre { margin: 0; padding: 20px 22px; overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; font: 13.5px/1.6 var(--mono); }
+#copy-bib { position: absolute; top: 12px; right: 12px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--muted); font: 600 12px var(--sans); cursor: pointer; }
+#copy-bib:hover { color: var(--text); border-color: var(--accent); }
+
+footer { margin-top: 80px; padding: 26px 0 60px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); text-align: center; }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero { padding-top: 48px; }
+  .highlights { grid-template-columns: 1fr 1fr; }
+  .highlights div { padding: 18px 14px; }
+  .highlights div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .highlights div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  section { margin-top: 56px; }
+  #abstract p { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
