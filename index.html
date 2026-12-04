@@ -18,7 +18,8 @@
 
 <header class="hero">
   <p class="eyebrow">Object and light-source insertion for Gaussian splatting</p>
-  <h1>LightHarmony3D<span class="subtitle">Harmonizing Illumination and Shadows for Physically Based Object Insertion into Gaussian Splatting Scenes</span></h1>
+  <h1>LightHarmony3D</h1>
+  <p class="subtitle">Harmonizing Illumination and Shadows for Physically Based Object Insertion into Gaussian Splatting Scenes</p>
 
   <ul class="authors">
     <li>Tianyu Huang<sup>1*</sup></li>
@@ -30,18 +31,19 @@
     <li>Mingming Gong<sup>2</sup></li>
     <li>Tongliang Liu<sup>1</sup></li>
   </ul>
-  <p class="affiliations"><sup>1</sup>The University of Sydney <span class="sep">·</span> <sup>2</sup>The University of Melbourne <span class="sep">·</span> <sup>*</sup>Equal contribution</p>
+  <p class="affiliations"><span><sup>1</sup>The University of Sydney</span><span><sup>2</sup>The University of Melbourne</span><span><sup>*</sup>Equal contribution</span></p>
 
   <nav class="links" aria-label="Resources">
     <a class="button primary" href="https://arxiv.org/abs/2603.29209">Paper (arXiv)</a>
     <span class="button pending" aria-disabled="true">Code <small>coming soon</small></span>
     <span class="button pending" aria-disabled="true">LightBench <small>coming soon</small></span>
+    <a class="button" href="#compare">Comparisons</a>
     <a class="button" href="#bibtex">BibTeX</a>
   </nav>
 </header>
 
 <main>
-  <figure class="plate wide">
+  <figure class="plate">
     <img src="assets/teaser.jpg" alt="Reconstructed scene, lighting at the insertion point before and after calibration, and an inserted object and light source next to the ground truth." width="2400" height="729">
     <figcaption>LightHarmony3D inserts physically based assets into Gaussian-splatting scenes with the scene's illumination and shadows. <b>(a)</b> Reconstruction: Gaussians and a mesh for occlusion and shadows. <b>(b)</b> Light at the insertion point on mirror and diffuse balls: the captured panorama clips the sun and the map before calibration is too dim; re-rendering calibration recovers the sun and the shading of the ground truth. <b>(c)</b> An inserted object, without and with calibration, and an inserted light source next to the ground truth.</figcaption>
   </figure>
@@ -50,17 +52,46 @@
     <div><strong>+2.9 dB</strong><span>insertion PSNR on LightBench from calibration</span></div>
     <div><strong>+3.8 dB</strong><span>over the best LightBench baseline in object-and-shadow PSNR</span></div>
     <div><strong>128° → 12°</strong><span>median light-direction error with every view of the light sources removed</span></div>
-    <div><strong>74%</strong><span>preference in a blind study: 43 participants, 1,978 comparisons against six baselines</span></div>
+    <div><strong>74%</strong><span>preference in a blind study with 43 participants and 1,978 comparisons</span></div>
   </section>
 
   <section id="abstract">
     <h2>Abstract</h2>
-    <p>Photorealistic object insertion into Gaussian-splatting scenes requires lighting that agrees with the captured scene, including light sources outside the camera views. We present LightHarmony3D, an insertion framework centered on re-rendering calibration of lighting against the captured scene. Our key insight is that an unseen light leaves observable evidence in the shading and shadows of the reconstructed surfaces. The calibration fits light direction, size and relative energy to this evidence, using near/far transport. Starting from an HDR map produced by anchored zero-shot panorama completion and single-pass log-luminance prediction, calibration significantly improves insertion PSNR by 2.9&nbsp;dB on LightBench and 1.9&nbsp;dB on SynCom (seed 0), and improves four of five tested baseline map variants on LightBench. The resulting lighting supports physically based insertion of mesh assets and light-emitting objects, with shadows and illumination composited onto the Gaussian rendering. We introduce LightBench, with paired ground truth for both tasks across indoor and outdoor, day and night conditions. LightHarmony3D gains 3.8&nbsp;dB over the best LightBench baseline in object-and-shadow PSNR and, on SynCom, 0.9&nbsp;dB over ComGS in full-frame PSNR when both are averaged over five runs. Even after removing every view of the light sources and retraining the reconstruction, calibration reduces their median direction error from 128° to 12°. In a blind study of 92 real-scene insertions, 43 participants prefer our results in 74% of 1,978 pairwise comparisons against six baselines.</p>
+    <p class="prose justify">Photorealistic object insertion into Gaussian-splatting scenes requires lighting that agrees with the captured scene, including light sources outside the camera views. We present LightHarmony3D, an insertion framework centered on re-rendering calibration of lighting against the captured scene. Our key insight is that an unseen light leaves observable evidence in the shading and shadows of the reconstructed surfaces. The calibration fits light direction, size and relative energy to this evidence, using near/far transport. Starting from an HDR map produced by anchored zero-shot panorama completion and single-pass log-luminance prediction, calibration significantly improves insertion PSNR by 2.9&nbsp;dB on LightBench and 1.9&nbsp;dB on SynCom (seed 0), and improves four of five tested baseline map variants on LightBench. The resulting lighting supports physically based insertion of mesh assets and light-emitting objects, with shadows and illumination composited onto the Gaussian rendering. We introduce LightBench, with paired ground truth for both tasks across indoor and outdoor, day and night conditions. LightHarmony3D gains 3.8&nbsp;dB over the best LightBench baseline in object-and-shadow PSNR and, on SynCom, 0.9&nbsp;dB over ComGS in full-frame PSNR when both are averaged over five runs. Even after removing every view of the light sources and retraining the reconstruction, calibration reduces their median direction error from 128° to 12°. In a blind study of 92 real-scene insertions, 43 participants prefer our results in 74% of 1,978 pairwise comparisons against six baselines.</p>
+  </section>
+
+  <section id="compare">
+    <h2>Compare on SynCom</h2>
+    <p class="prose">All 72 test views of four scene–object pairs. Pick a method for the left side and drag the divider; the right side is always ours.</p>
+
+    <div class="cmp" id="cmp">
+      <div class="cmp-bar" role="group" aria-label="Scene">
+        <button type="button" class="chip" data-case="artwall_horse" aria-pressed="true">Artwall · horse</button>
+        <button type="button" class="chip" data-case="attic_toy" aria-pressed="false">Attic · toy</button>
+        <button type="button" class="chip" data-case="room_kettle" aria-pressed="false">Room · kettle</button>
+        <button type="button" class="chip" data-case="forest_toy" aria-pressed="false">Forest · toy</button>
+      </div>
+      <div class="cmp-stage" id="cmp-stage">
+        <canvas id="cmp-canvas" width="1600" height="900" aria-label="Side-by-side comparison of the selected method and ours"></canvas>
+        <span class="cmp-tag left" id="cmp-left">Ground truth</span>
+        <span class="cmp-tag right">Ours</span>
+        <div class="cmp-divider" id="cmp-divider" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+        <button type="button" class="cmp-play" id="cmp-play" aria-label="Pause">❚❚</button>
+      </div>
+      <div class="cmp-bar" role="group" aria-label="Method on the left">
+        <span class="cmp-label">Left side</span>
+        <button type="button" class="chip" data-method="1" aria-pressed="true">Ground truth</button>
+        <button type="button" class="chip" data-method="5" aria-pressed="false">ComGS (Trace)</button>
+        <button type="button" class="chip" data-method="4" aria-pressed="false">GaSLight</button>
+        <button type="button" class="chip" data-method="3" aria-pressed="false">GI-GS</button>
+        <button type="button" class="chip" data-method="2" aria-pressed="false">MV-CoLight</button>
+      </div>
+    </div>
   </section>
 
   <section id="method">
     <h2>Method</h2>
-    <p>A panorama rendered at the insertion point sees only what the capture saw. LightHarmony3D completes the missing directions with a frozen image foundation model while anchoring the observed content, recovers HDR highlights in a single pass, and then calibrates the light against the shading and shadows already present in the photographs. The calibrated map lights mesh assets and light-emitting objects, and their illumination and shadows are composited onto the Gaussian rendering.</p>
+    <p class="prose justify">A panorama rendered at the insertion point sees only what the capture saw. LightHarmony3D completes the missing directions with a frozen image foundation model while anchoring the observed content, recovers HDR highlights in a single pass, and then calibrates the light against the shading and shadows already present in the photographs. The calibrated map lights mesh assets and light-emitting objects, and their illumination and shadows are composited onto the Gaussian rendering.</p>
     <figure class="plate">
       <img src="assets/method.jpg" alt="Pipeline: panorama at the insertion point, anchored completion, log-luminance HDR, re-rendering calibration, insertion and compositing." width="2400" height="1099" loading="lazy">
       <figcaption><b>From generated lighting to capture-consistent insertion.</b> (1) Render a panorama and opacity at the insertion point. (2–3) Complete missing directions with a frozen foundation model, anchor observed content, and recover HDR highlights. (4) Calibrate the light against photographed shading: estimate albedo in nearby views, evaluate visibility and near/far transport through the scene mesh, and fit direction, size and energy. (5) Insert and composite.</figcaption>
@@ -69,6 +100,8 @@
 
   <section id="results">
     <h2>Results</h2>
+    <p class="prose">Click any figure to open it at full size.</p>
+
     <h3>Object insertion</h3>
     <figure class="plate">
       <img src="assets/results_objects.jpg" alt="Object insertion on LightBench, SynCom and a real scene: ground truth, ours and baselines." width="2400" height="1113" loading="lazy">
@@ -90,7 +123,7 @@
 
   <section id="lightbench">
     <h2>LightBench</h2>
-    <p>LightBench provides paired ground truth for object insertion and light-source insertion across indoor and outdoor, day and night conditions.</p>
+    <p class="prose">LightBench provides paired ground truth for object insertion and light-source insertion across indoor and outdoor, day and night conditions.</p>
     <figure class="plate">
       <img src="assets/lightbench.jpg" alt="The six LightBench scenes and the twelve inserted assets." width="2400" height="1915" loading="lazy">
       <figcaption><b>LightBench at a glance.</b> Per scene: an input view, the ground-truth environment map at one insertion point, a ground-truth test view without and with the object, the scored region (cyan), and an emissive sphere. Bottom: the twelve assets.</figcaption>
@@ -122,13 +155,14 @@
   <p>Code, LightBench and the trained log-luminance LoRA will be released here.</p>
 </footer>
 
-<script>
-document.getElementById('copy-bib').addEventListener('click', function () {
-  var b = this;
-  navigator.clipboard.writeText(document.getElementById('bib').textContent).then(function () {
-    b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
-  });
-});
-</script>
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-bar">
+    <span id="lightbox-hint">Click the image to zoom, drag to move</span>
+    <button type="button" id="lightbox-close" aria-label="Close">Close ✕</button>
+  </div>
+  <div class="lightbox-view" id="lightbox-view"><img id="lightbox-img" alt=""></div>
+</div>
+
+<script src="page.js"></script>
 </body>
 </html>
