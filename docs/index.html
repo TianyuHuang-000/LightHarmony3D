@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -76,6 +76,7 @@
         <span class="cmp-tag left" id="cmp-left">Ground truth</span>
         <span class="cmp-tag right">Ours</span>
         <div class="cmp-divider" id="cmp-divider" role="slider" tabindex="0" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+        <button type="button" class="cmp-speed" id="cmp-speed" aria-label="Playback speed">1×</button>
         <button type="button" class="cmp-play" id="cmp-play" aria-label="Pause">❚❚</button>
       </div>
       <div class="cmp-bar" role="group" aria-label="Method on the left">
@@ -100,7 +101,7 @@
 
   <section id="results">
     <h2>Results</h2>
-    <p class="prose">Click any figure to open it at full size.</p>
+    <p class="prose">Click any figure to open it whole; click again to zoom into detail.</p>
 
     <h3>Object insertion</h3>
     <figure class="plate">
@@ -157,12 +158,12 @@
 
 <div class="lightbox" id="lightbox" hidden>
   <div class="lightbox-bar">
-    <span id="lightbox-hint">Click the image to zoom, drag to move</span>
+    <span id="lightbox-hint">Click the figure to zoom in, drag to move, click again for the whole figure</span>
     <button type="button" id="lightbox-close" aria-label="Close">Close ✕</button>
   </div>
   <div class="lightbox-view" id="lightbox-view"><img id="lightbox-img" alt=""></div>
 </div>
 
-<script src="page.js"></script>
+<script src="page.js?v=3"></script>
 </body>
 </html>
