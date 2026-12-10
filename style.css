@@ -112,6 +112,8 @@ figcaption b { color: var(--text); font-weight: 600; }
 #copy-bib:hover { color: var(--text); border-color: var(--accent); }
 footer { margin-top: 96px; padding: 28px 0 64px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); text-align: center; }
 footer p { margin: 0; }
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
 
 /* ---- lightbox ---- */
 .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: rgba(10, 12, 14, .95); }
