@@ -36,27 +36,60 @@ All file locations are defined in one place, `lightharmony3d/paths.py`.
 
 ## Setup
 
-**Environments.** The chain uses three Python environments, because Blender, diffusers and ai-toolkit pin different packages.
+Linux with an NVIDIA GPU. Steps 1 and 2 load FLUX.2 klein 9B and need about 20 GB of GPU memory.
 
-| Environment | Used by | Install |
-|---|---|---|
-| main | steps 3 to 6 and the small CPU steps | `pip install -r requirements/main.txt` |
-| flux | step 1 | `pip install -r requirements/flux.txt` |
-| ai-toolkit | step 2 (LoRA inference) | a checkout of [ostris/ai-toolkit](https://github.com/ostris/ai-toolkit) with its own requirements; we used commit `f56b5a1` |
+**Environments.** The chain uses three Python 3.11 environments, because Blender (`bpy`), diffusers and ai-toolkit pin different
+packages. With conda:
 
-LPIPS uses the `lpipsPyTorch` module that ships with the 3D Gaussian Splatting code base; copy or link that folder into the main environment.
+```bash
+# main: steps 3 to 6 and the small CPU steps
+conda create -n lh3d python=3.11 -y && conda activate lh3d
+pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements/main.txt
+# LPIPS: the lpipsPyTorch module of the 3D Gaussian Splatting code base
+git clone --depth 1 https://github.com/graphdeco-inria/gaussian-splatting.git ../gaussian-splatting
+ln -s "$(realpath ../gaussian-splatting/lpipsPyTorch)" "$(python -c 'import site; print(site.getsitepackages()[0])')/lpipsPyTorch"
 
-**Weights.** Put them under `checkpoints/` (or set `LH3D_CKPT`):
+# flux: step 1
+conda create -n lh3d-flux python=3.11 -y && conda activate lh3d-flux
+pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements/flux.txt
+
+# ai-toolkit: step 2 (LoRA inference), at the commit we used
+git clone https://github.com/ostris/ai-toolkit.git ../ai-toolkit && git -C ../ai-toolkit checkout f56b5a1
+conda create -n lh3d-aitk python=3.11 -y && conda activate lh3d-aitk
+pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cu130
+pip install -r ../ai-toolkit/requirements.txt
+```
+
+**Weights.** FLUX.2 klein base 9B is gated on Hugging Face (non-commercial licence): accept the licence on
+[its page](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B), then log in with `hf auth login` (the `hf` command comes with the
+flux environment).
+
+```bash
+hf download black-forest-labs/FLUX.2-klein-base-9B flux-2-klein-base-9b.safetensors --local-dir checkpoints/flux2_klein_base_9b
+hf download ai-toolkit/flux2_vae ae.safetensors --local-dir checkpoints/flux2_klein_base_9b
+hf download black-forest-labs/FLUX.2-klein-base-9B --include "vae/*" --include "scheduler/*" --include "transformer/config.json" --include model_index.json
+hf download Qwen/Qwen3-8B
+bash benchmark/download.sh --lora-only
+```
+
+The first two commands put the transformer (18 GB) and the autoencoder into `checkpoints/`; the next two put the configuration of
+FLUX.2 klein and the Qwen3-8B text encoder (16 GB) into the Hugging Face cache; the last one fetches our LoRA.
+
+This gives
 
 ```
 checkpoints/
-  flux2_klein_base_9b/flux-2-klein-base-9b.safetensors, ae.safetensors    FLUX.2 klein base 9B (Black Forest Labs, non-commercial licence)
-  klein9b_loghdr_e1b.safetensors                                           our log-luminance LoRA
+  flux2_klein_base_9b/flux-2-klein-base-9b.safetensors, ae.safetensors
+  klein9b_loghdr_e1b.safetensors
 ```
 
-Step 1 also loads the configuration of `black-forest-labs/FLUX.2-klein-base-9B` and the Qwen3-8B text encoder from the Hugging Face cache.
+(or set `LH3D_CKPT` to another folder). Once everything is downloaded the chain can run offline: `export HF_HUB_OFFLINE=1`.
 
-**Data.** Download LightBench and extract it to `data/LightBench` (or set `LH3D_DATA`); see [benchmark/README.md](benchmark/README.md). One scene archive plus the assets archive is enough to try the method.
+**Data.** `bash benchmark/download.sh` downloads LightBench into `data/LightBench` (or set `LH3D_DATA`), checks every archive and
+extracts it; `--scene s4_courtyard` fetches a single scene (3.6 GB), which is enough to try the method. See
+[benchmark/README.md](benchmark/README.md) for the content and the other options.
 
 ## Run
 
@@ -76,8 +109,6 @@ work/<scene>/eval/ours_calibrated__C1m/               metrics.csv, summary.json,
 ```
 
 `STAGES="calibrate render score"` skips the generation, for example to recalibrate an existing map. The frames of any other method can be scored with `python -m lightharmony3d.evaluation.score_frames --lane NAME=TEMPLATE`.
-
-The steps need a GPU. Steps 1 and 2 load FLUX.2 klein 9B and need about 20 GB of GPU memory.
 
 ## Citation
 

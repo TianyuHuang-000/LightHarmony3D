@@ -11,7 +11,7 @@ Poly Haven assets are CC0 (https://polyhaven.com/license). BlenderKit assets car
 | Object | Source | Licence |
 |---|---|---|
 | `WetFloorSign_01`, `bar_chair_round_01`, `folding_wooden_stool`, `garden_gnome`, `marble_bust_01`, `metal_stool_02`, `rubber_duck_toy`, `tire_pump`, `watering_can_metal_01`, `wooden_stool_01` | Poly Haven, `https://polyhaven.com/a/<name>` | CC0 |
-| `bag`, `vase` | third-party models (source to be added before release) | to be added |
+| `bag`, `vase` | from an earlier synthetic object set of our group; the original source of the models was not recorded (the bag uses the CC0 texture Leather 033B of ambientCG) | unknown |
 
 ## S1 bedroom
 

@@ -28,7 +28,6 @@ Outputs under LH3D_WORK:
   _gen/<run>/                                  working files of the generation stages (items.json, controls, log panels)
   _calib/<tag>/                                calibration records, one JSON per insertion point
 """
-import glob
 import os
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -82,11 +81,9 @@ def calib_dir(tag): return f"{WORK}/_calib/{tag}"
 # ----------------------------------------------------------------------------- weights (LH3D_CKPT)
 def klein_base(): return f"{CKPT}/flux2_klein_base_9b"
 def qwen3_8b():
-    """Qwen3-8B, the text encoder of FLUX.2 klein 9B: LH3D_QWEN, else the newest snapshot in the Hugging Face cache, else <CKPT>/qwen3_8b."""
-    if os.environ.get("LH3D_QWEN"):
-        return os.environ["LH3D_QWEN"]
-    snaps = sorted(glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/*")))
-    return snaps[-1] if snaps else f"{CKPT}/qwen3_8b"
+    """Qwen3-8B, the text encoder of FLUX.2 klein 9B: a local folder named by LH3D_QWEN, else the Hugging Face repository
+    (transformers takes it from the Hugging Face cache, or downloads it there)."""
+    return os.environ.get("LH3D_QWEN", "Qwen/Qwen3-8B")
 
 
 def loghdr_lora(): return f"{CKPT}/klein9b_loghdr_e1b.safetensors"

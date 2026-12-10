@@ -13,7 +13,7 @@ Every test case comes with a path-traced ground truth of the same scene with the
 | `s5_park` | outdoor | streetlamp at night | 772 | 10 |
 | `s6_street` | outdoor | overcast sky, no light source in the scene | 724 | 10 |
 
-In total there are 57 object test points with three test views each (171 views), and 18 emitter test points with three views each.
+In total there are 57 object test points with three test views each (171 views), and 18 emitter test points with three views each. Two emitter views have a background render that does not match their camera (`s2_billiards/l01/v2` and `s3_livingroom/l01/v0`); we leave them out when scoring, which leaves 52 emitter views.
 The photographs imitate a hand-held capture and include upward-looking views of the ceiling or sky.
 Scene surfaces are matte and textured; the inserted objects keep their own materials, including metal.
 
