@@ -11,7 +11,7 @@ Poly Haven assets are CC0 (https://polyhaven.com/license). BlenderKit assets car
 | Object | Source | Licence |
 |---|---|---|
 | `WetFloorSign_01`, `bar_chair_round_01`, `folding_wooden_stool`, `garden_gnome`, `marble_bust_01`, `metal_stool_02`, `rubber_duck_toy`, `tire_pump`, `watering_can_metal_01`, `wooden_stool_01` | Poly Haven, `https://polyhaven.com/a/<name>` | CC0 |
-| `bag`, `vase` | from an earlier synthetic object set of our group; the original source of the models was not recorded (the bag uses the CC0 texture Leather 033B of ambientCG) | unknown |
+| `bag`, `vase` | BlenderKit scene [Modern Warm Kitchen](https://www.blenderkit.com/asset-gallery-detail/9b517ae5-b5af-4eb6-a592-83c1e00b4c87/), shaghayegh hadavi (the vase is its Blush Peony Ceramic Vase); the bag uses the texture Leather 033B of ambientCG (CC0) | BlenderKit Royalty Free |
 
 ## S1 bedroom
 
