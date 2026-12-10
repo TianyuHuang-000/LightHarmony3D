@@ -19,17 +19,28 @@ Scene surfaces are matte and textured; the inserted objects keep their own mater
 
 ## Download
 
-The archives are plain `tar` files. Extract all of them into the same folder; they merge into one `LightBench/` tree.
+The data are in a public [OneDrive folder](https://unisydneyedu-my.sharepoint.com/:f:/g/personal/thua0588_uni_sydney_edu_au/IgDtytluieczRKI0nRTYc3QyAe2JnsaUYLQ8OT4NnO31lQo). The script `benchmark/download.sh` of the
+[code repository](https://github.com/TianyuHuang-000/LightHarmony3D) fetches the archives from there, checks each against `CHECKSUMS.sha256`, extracts it and deletes the `.tar` (re-running it resumes an interrupted
+download and skips what is already extracted):
+
+```bash
+bash benchmark/download.sh                         # the six scenes and the assets: 20.8 GB
+bash benchmark/download.sh --scene s4_courtyard    # one scene and the assets: 3.9 GB
+bash benchmark/download.sh --all                   # also the emitters, the Gaussians and the Blender scene files: 29.3 GB
+bash benchmark/download.sh --lora                  # also the LoRA, into checkpoints/
+bash benchmark/download.sh --help                  # all options (destination folder, keeping the archives)
+```
 
 | Archive | Content | Size |
 |---|---|---|
-| `LightBench_<scene>.tar` (six files) | everything needed to run and score the method on one scene | 3 to 4 GB each |
+| `LightBench_<scene>.tar` (six files) | everything needed to run and score the method on one scene | 2.8 to 3.9 GB each |
 | `LightBench_assets.tar` | the inserted objects and the three emitter spheres | 55 MB |
-| `LightBench_emitters.tar` | the emitter test set of all six scenes | 2.8 GB |
-| `LightBench_gaussians.tar` | the trained 2D Gaussian splatting model of every scene (optional) | 1.5 GB |
-| `LightBench_sources.tar` | the Blender scene file of every scene, textures packed (optional) | 3.6 GB |
+| `LightBench_emitters.tar` | the emitter test set of all six scenes | 3.0 GB |
+| `LightBench_gaussians.tar` | the trained 2D Gaussian splatting model of every scene (optional) | 1.6 GB |
+| `LightBench_sources.tar` | the Blender scene file of every scene, textures packed (optional) | 3.8 GB |
 
-`CHECKSUMS.sha256` lists the SHA-256 of every archive (`sha256sum -c CHECKSUMS.sha256`).
+To fetch the files by hand, download them from the folder, check them with `sha256sum -c CHECKSUMS.sha256` and extract
+them into the same folder; they merge into one `LightBench/` tree:
 
 ```bash
 mkdir -p data && cd data
