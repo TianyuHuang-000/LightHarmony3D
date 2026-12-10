@@ -27,6 +27,7 @@ The archives are plain `tar` files. Extract all of them into the same folder; th
 | `LightBench_assets.tar` | the inserted objects and the three emitter spheres | 55 MB |
 | `LightBench_emitters.tar` | the emitter test set of all six scenes | 2.8 GB |
 | `LightBench_gaussians.tar` | the trained 2D Gaussian splatting model of every scene (optional) | 1.5 GB |
+| `LightBench_sources.tar` | the Blender scene file of every scene, textures packed (optional) | 3.6 GB |
 
 `CHECKSUMS.sha256` lists the SHA-256 of every archive (`sha256sum -c CHECKSUMS.sha256`).
 
@@ -74,6 +75,7 @@ LightBench/
       <name>_{albedo,roughness,metallic}.exr
     emitters/                       the emitter test set (from LightBench_emitters.tar), same structure:
       testpoints.json  test/<point>/  background/  probes/<point>/
+    source/scene.blend              the Blender scene (from LightBench_sources.tar)
 ```
 
 ## Conventions
@@ -94,6 +96,14 @@ LightBench/
 - `albedo/`: MVInverse on a subset of the photographs.
 
 Apart from that initialisation, none of these files uses the ground truth of the test points.
+
+## Scene files
+
+`source/scene.blend` is the Blender file a scene was rendered from (saved with Blender 5.0, Cycles, metres, Z up). Every texture and
+the sky are packed inside the file; the image paths stored in it are labels and need no files on disk. The file holds the scene's
+geometry, materials and lighting and four reference cameras. The cameras of the photographs and of the test views are not in it:
+they are in `capture/cameras.json` and `testpoints.json`. The inserted objects are separate files (`assets/objects`) placed by the
+poses in `testpoints.json`. Objects that come from a third-party asset carry its source and licence as custom properties.
 
 ## Assets and credits
 
