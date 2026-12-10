@@ -1,2 +1,10 @@
 .DS_Store
 Thumbs.db
+
+# local data, outputs, weights
+/data/
+/work/
+/checkpoints/
+/ai-toolkit/
+__pycache__/
+*.pyc

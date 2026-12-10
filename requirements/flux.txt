@@ -1,0 +1,11 @@
+# Environment of the panorama completion (Python 3.11).
+# Install PyTorch for your CUDA version first (we used torch 2.11.0 + cu128).
+diffusers==0.39.0
+transformers==5.15.0
+accelerate==1.14.0
+safetensors
+sentencepiece
+protobuf
+numpy
+opencv-python
+pillow
