@@ -58,7 +58,7 @@ pip install -r requirements/flux.txt
 # ai-toolkit: step 2 (LoRA inference), at the commit we used
 git clone https://github.com/ostris/ai-toolkit.git ../ai-toolkit && git -C ../ai-toolkit checkout f56b5a1
 conda create -n lh3d-aitk python=3.11 -y && conda activate lh3d-aitk
-pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cu130
+pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cu130
 pip install -r ../ai-toolkit/requirements.txt
 ```
 
