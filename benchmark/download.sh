@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download LightBench from its public folder, check every archive against CHECKSUMS.sha256 and extract it.
+# Download LightBench from Hugging Face, check every archive against CHECKSUMS.sha256 and extract it.
 #
 # usage: bash benchmark/download.sh [--scene NAME]... [--all] [--lora | --lora-only] [--keep] [DEST]
 #   DEST          folder that receives LightBench/ (default: data, inside the repository)
@@ -9,7 +9,7 @@
 #   --keep        keep the .tar files after extracting them (in DEST/downloads)
 #
 # Needs bash 4, curl, sha256sum and tar.  Re-running continues an interrupted download and skips archives already extracted.
-# The files can also be fetched by hand from the folder: https://unisydneyedu-my.sharepoint.com/:f:/g/personal/thua0588_uni_sydney_edu_au/IgDtytluieczRKI0nRTYc3QyAe2JnsaUYLQ8OT4NnO31lQo
+# The files can also be fetched by hand from https://huggingface.co/datasets/huangtianyu0815/LightBench
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SCENES=() ALL=0 LORA=0 DATA=1 KEEP=0 DEST="$ROOT/data"
@@ -27,19 +27,19 @@ done
 [ ${#SCENES[@]} -eq 0 ] && SCENES=(s1_bedroom s2_billiards s3_livingroom s4_courtyard s5_park s6_street)
 
 declare -A URL=(
-  [LightBench_s1_bedroom.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQAcBDSFKwJHSJskrzUHoQxPAZnqNtOqe4jlmfGA9KWZhdE&download=1"
-  [LightBench_s2_billiards.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQCMkdVnd-QtSIY4yWr7K6ZfAXib6X2dowYw97__3icGxLM&download=1"
-  [LightBench_s3_livingroom.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQCkZr7n5p3KToz6rOalnuWKAR7H5SqyQJPGsHvdRwZkx20&download=1"
-  [LightBench_s4_courtyard.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQDezL93iq74TJIuDSRYLeLTAVfzuGYiEH2T1y1ipENf1vs&download=1"
-  [LightBench_s5_park.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQCik6cSYLmzRYrpLk6ITZJwAUm7zRC1zws-2cB97s8UX5U&download=1"
-  [LightBench_s6_street.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQD57Ytkebl6R7vubnlxADr5Ab9hR7QFtI30OSJQMCqqyHo&download=1"
-  [LightBench_assets.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQA_6ampu0l_SZ6oGPGNdBmhAewFJNseKYvHbn_dZxxQ11E&download=1"
-  [LightBench_emitters.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQDKNnrHOoagSpX7slLVEQaeAUIG3w-TOeC1-X2IZDnL9Ho&download=1"
-  [LightBench_gaussians.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQAU51OKoYkVTYKZtFuNYOmUAaUHGUwBZWoNQK42Dm2w7c0&download=1"
-  [LightBench_sources.tar]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQAOyybLLWTGQaKnGgdwb-GUAUW6C0gt82q8ObGLD5jjkc0&download=1"
-  [LightBench_CHECKSUMS.sha256]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQAjBPDdU2hHQr7UB3qJ7sddAdEzD-cQBi4pGAx74Y8YVDs&download=1"
-  [klein9b_loghdr_e1b.safetensors]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQDhyZzbISQLTbdxGtt2CnPmATr_c5lwEaWNF7HbysaWEkE&download=1"
-  [LoRA_CHECKSUMS.sha256]="https://unisydneyedu-my.sharepoint.com/personal/thua0588_uni_sydney_edu_au/_layouts/15/download.aspx?share=IQBBoaxHpjDUSbU9mMF5LPvaATcPjR_YGjhZ2lxDc8AGp3k&download=1"
+  [LightBench_s1_bedroom.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_s1_bedroom.tar"
+  [LightBench_s2_billiards.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_s2_billiards.tar"
+  [LightBench_s3_livingroom.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_s3_livingroom.tar"
+  [LightBench_s4_courtyard.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_s4_courtyard.tar"
+  [LightBench_s5_park.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_s5_park.tar"
+  [LightBench_s6_street.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_s6_street.tar"
+  [LightBench_assets.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_assets.tar"
+  [LightBench_emitters.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_emitters.tar"
+  [LightBench_gaussians.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_gaussians.tar"
+  [LightBench_sources.tar]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/LightBench_sources.tar"
+  [LightBench_CHECKSUMS.sha256]="https://huggingface.co/datasets/huangtianyu0815/LightBench/resolve/main/CHECKSUMS.sha256"
+  [klein9b_loghdr_e1b.safetensors]="https://huggingface.co/huangtianyu0815/LightHarmony3D-LoRA/resolve/main/klein9b_loghdr_e1b.safetensors"
+  [LoRA_CHECKSUMS.sha256]="https://huggingface.co/huangtianyu0815/LightHarmony3D-LoRA/resolve/main/CHECKSUMS.sha256"
 )
 
 DL="$DEST/downloads"; mkdir -p "$DL"

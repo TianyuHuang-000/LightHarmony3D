@@ -19,7 +19,7 @@ Scene surfaces are matte and textured; the inserted objects keep their own mater
 
 ## Download
 
-The data are in a public [OneDrive folder](https://unisydneyedu-my.sharepoint.com/:f:/g/personal/thua0588_uni_sydney_edu_au/IgDtytluieczRKI0nRTYc3QyAe2JnsaUYLQ8OT4NnO31lQo). The script `benchmark/download.sh` of the
+The data are on Hugging Face: [huangtianyu0815/LightBench](https://huggingface.co/datasets/huangtianyu0815/LightBench). The script `benchmark/download.sh` of the
 [code repository](https://github.com/TianyuHuang-000/LightHarmony3D) fetches the archives from there, checks each against `CHECKSUMS.sha256`, extracts it and deletes the `.tar` (re-running it resumes an interrupted
 download and skips what is already extracted):
 
@@ -39,8 +39,9 @@ bash benchmark/download.sh --help                  # all options (destination fo
 | `LightBench_gaussians.tar` | the trained 2D Gaussian splatting model of every scene (optional) | 1.6 GB |
 | `LightBench_sources.tar` | the Blender scene file of every scene, textures packed (optional) | 3.8 GB |
 
-To fetch the files by hand, download them from the folder, check them with `sha256sum -c CHECKSUMS.sha256` and extract
-them into the same folder; they merge into one `LightBench/` tree:
+To fetch the files by hand, download them from the dataset page (or with
+`hf download huangtianyu0815/LightBench --repo-type dataset --local-dir <folder>`), check them with
+`sha256sum -c CHECKSUMS.sha256` and extract them into the same folder; they merge into one `LightBench/` tree:
 
 ```bash
 mkdir -p data && cd data

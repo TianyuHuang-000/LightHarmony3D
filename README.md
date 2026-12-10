@@ -16,8 +16,8 @@ The University of Sydney · The University of Melbourne (\* equal contribution)
 | `lightharmony3d/` | the method on LightBench: from the panorama at an insertion point to the composited frame and its scores |
 | `scripts/run_lightbench.sh` | runs the whole chain for chosen test points |
 | `benchmark/` | description of the LightBench data and the sources of its assets |
-| LightBench data | [download folder](https://unisydneyedu-my.sharepoint.com/:f:/g/personal/thua0588_uni_sydney_edu_au/IgDtytluieczRKI0nRTYc3QyAe2JnsaUYLQ8OT4NnO31lQo), or `bash benchmark/download.sh` |
-| Log-luminance LoRA | [download folder](https://unisydneyedu-my.sharepoint.com/:f:/g/personal/thua0588_uni_sydney_edu_au/IgBHlUIixo78RpRa24RXUW_tAf2HlDEI3LGFZDuN2aIF9Ik), or `bash benchmark/download.sh --lora-only` |
+| LightBench data | [Hugging Face dataset](https://huggingface.co/datasets/huangtianyu0815/LightBench), or `bash benchmark/download.sh` |
+| Log-luminance LoRA | [Hugging Face model](https://huggingface.co/huangtianyu0815/LightHarmony3D-LoRA), or `bash benchmark/download.sh --lora-only` |
 
 Still to come: the evaluation scripts of the baselines, the scripts that train the LoRA, the SynCom pipeline, light-source insertion, and the preprocessing that turns a capture into the files the method starts from (reconstruction, panorama rendering, material estimates). For LightBench these files are part of the download.
 
