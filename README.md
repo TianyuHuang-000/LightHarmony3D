@@ -18,6 +18,7 @@ The University of Sydney · The University of Melbourne (\* equal contribution)
 | `benchmark/` | description of the LightBench data and the sources of its assets |
 | LightBench data | [Hugging Face dataset](https://huggingface.co/datasets/huangtianyu0815/LightBench), or `bash benchmark/download.sh` |
 | Log-luminance LoRA | [Hugging Face model](https://huggingface.co/huangtianyu0815/LightHarmony3D-LoRA), or `bash benchmark/download.sh --lora-only` |
+| Paper results | [Hugging Face dataset](https://huggingface.co/datasets/huangtianyu0815/LightHarmony3D-results): the frames and per-image scores behind Table 1 (object insertion) and Table 4 (inserted light sources, real scenes), and our environment maps |
 
 Still to come: the evaluation scripts of the baselines, the scripts that train the LoRA, the SynCom pipeline, light-source insertion, and the preprocessing that turns a capture into the files the method starts from (reconstruction, panorama rendering, material estimates). For LightBench these files are part of the download.
 
